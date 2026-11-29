@@ -1,0 +1,11 @@
+{
+  "name":"CHROMA by Signal9",
+  "short_name":"CHROMA",
+  "description":"A creative colour studio by Signal9",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#f2f0e9",
+  "theme_color":"#171916",
+  "icons":[]
+}
