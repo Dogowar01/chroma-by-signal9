@@ -1,0 +1,20 @@
+.palette-workshop{margin-top:4px}
+.workshop-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:17px 0 12px}
+.workshop-title{font:9px 'DM Mono',monospace;letter-spacing:.14em;color:#777e70}
+.workshop-hint{font-size:10px;line-height:1.5;color:#929588;margin-top:5px}
+.workshop-variation{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border:1px solid #cbd0c2;background:#e9ece3;color:#4f5e49;border-radius:5px;padding:9px 11px;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
+.workshop-variation:hover{background:#dfe5d7}
+.workshop-variation:disabled{opacity:.4;cursor:not-allowed}
+.workshop-swatches{display:flex;gap:6px}
+.workshop-swatch-wrap{flex:1;min-width:0;position:relative}
+.workshop-swatch{width:100%;height:76px;border:0;border-radius:4px;position:relative;overflow:hidden;cursor:pointer}
+.workshop-swatch span{position:absolute;left:0;right:0;bottom:0;padding:5px 2px;background:#0005;color:white;font:8px 'DM Mono',monospace;opacity:0;transition:opacity .15s}
+.workshop-swatch:hover span{opacity:1}
+.workshop-swatch-actions{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.workshop-swatch-actions button{width:26px;height:24px;display:grid;place-items:center;border:1px solid #dedfd5;border-radius:4px;background:#f5f5ef;color:#747b6d;cursor:pointer}
+.workshop-swatch-actions button:hover:not(:disabled){background:#e8ebe1;color:#344331}
+.workshop-swatch-actions button:disabled{opacity:.3;cursor:not-allowed}
+.workshop-swatch-wrap.is-locked .workshop-swatch{outline:2px solid #839276;outline-offset:2px}
+.workshop-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#999b90;font:9px 'DM Mono',monospace}
+.workshop-footer button{border:0;background:transparent;color:#6b7860;font:600 10px 'DM Sans',sans-serif;cursor:pointer;padding:3px}
+@media(max-width:620px){.workshop-toolbar{align-items:flex-start;flex-direction:column}.workshop-variation{width:100%}.workshop-swatch{height:66px}.workshop-swatch span{opacity:1;font-size:7px}.workshop-swatches{gap:4px}.workshop-swatch-actions{gap:3px}.workshop-swatch-actions button{width:24px}}
