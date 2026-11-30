@@ -3,6 +3,7 @@ import { Aperture, BookOpen, Camera, Check, ChevronRight, Download, ImagePlus, L
 import { deletePalette, getPalettes, savePalette, type Palette as SavedPalette } from './db'
 import { extractColours, makePalette } from './colour'
 import ColourIntelligence from './ColourIntelligence'
+import PaletteWorkshop from './PaletteWorkshop'
 
 type Tab='studio'|'wada'|'image'|'camera'|'saved'
 const starter='#B66C56'
