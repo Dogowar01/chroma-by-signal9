@@ -1,0 +1,23 @@
+import { useMemo } from 'react'
+import { Activity, Contrast, Droplets, Gauge, SunMedium, Thermometer } from 'lucide-react'
+import { analysePalette, paletteInsights } from './colourScience'
+
+export default function ColourIntelligence({colours}:{colours:string[]}){
+ const analysis=useMemo(()=>paletteInsights(colours),[colours])
+ const metrics=useMemo(()=>analysePalette(colours),[colours])
+ if(!analysis)return null
+ const score=Math.round(Math.min(100,Math.max(0,analysis.contrastRead*.55+analysis.avgSat*.25+analysis.hueSpread*.2)))
+ return <section className="intelligence-wrap">
+  <div className="intelligence-heading"><div><div className="eyebrow">03 / COLOUR INTELLIGENCE</div><h2>Read the relationships.</h2><p>Measured from your current palette using colour-space and contrast calculations.</p></div><div className="analysis-badge"><Activity size={15}/> LIVE ANALYSIS</div></div>
+  <div className="intelligence-grid">
+   <article className="analysis-card analysis-summary"><div className="analysis-kicker">PALETTE CHARACTER</div><div className="mood-title">{analysis.mood}</div><div className="summary-tags"><span>{analysis.temperatureRead}</span><span>{analysis.metrics.length} colours</span></div><p>{analysis.harmonyNote}</p><div className="analysis-meter-label"><span>Colour activity</span><strong>{score}/100</strong></div><div className="analysis-meter"><i style={{width:`${score}%`}}/></div></article>
+   <article className="analysis-card"><div className="analysis-card-title"><Thermometer size={17}/><span>Temperature</span></div><div className="balance-bar"><i style={{width:`${analysis.warm/analysis.metrics.length*100}%`}}/><i style={{width:`${analysis.cool/analysis.metrics.length*100}%`}}/></div><div className="balance-legend"><span><b className="warm-dot"/> Warm {analysis.warm}</span><span><b className="cool-dot"/> Cool {analysis.cool}</span></div><p>{analysis.temperatureRead==='Warm-leaning'?'Warm hues lead the palette, which can feel intimate, grounded or energetic.':analysis.temperatureRead==='Cool-leaning'?'Cool hues lead the palette, which can feel spacious, calm or contemplative.':'Warm and cool influences are balanced, or the palette is largely neutral.'}</p></article>
+   <article className="analysis-card"><div className="analysis-card-title"><Droplets size={17}/><span>Saturation</span><strong>{analysis.avgSat}%</strong></div><div className="metric-track"><i style={{width:`${analysis.avgSat}%`}}/></div><p>{analysis.saturationNote}</p></article>
+   <article className="analysis-card"><div className="analysis-card-title"><SunMedium size={17}/><span>Tonal range</span><strong>{analysis.contrastRead}%</strong></div><div className="tonal-strip">{[...metrics].sort((a,b)=>a.lightness-b.lightness).map((m,i)=><i key={i} style={{background:m.hex}} title={`${m.hex} · L* ${Math.round(m.lab[0])}`}/>)}</div><p>{analysis.contrastNote}</p></article>
+  </div>
+  <div className="analysis-lower"><article className="analysis-card colour-roles"><div className="analysis-card-title"><Gauge size={17}/><span>Suggested colour roles</span></div><div className="role-list">{metrics.map((m,i)=><div className="role-row" key={`${m.hex}-${i}`}><span className="role-chip" style={{background:m.hex}}/><span className="role-hex">{m.hex}</span><span className="role-name">{m.role}</span><span className="role-light">L* {Math.round(m.lab[0])}</span></div>)}</div><p>Roles are suggestions based on position, saturation and relative lightness—not fixed rules. Swap colours around to suit the artwork.</p></article>
+   <article className="analysis-card contrast-card"><div className="analysis-card-title"><Contrast size={17}/><span>Contrast check</span></div><div className="contrast-result"><strong>{analysis.minContrast===null?'—':`${analysis.minContrast}:1`}</strong><span>lowest pair contrast</span></div><p>{analysis.minContrast===null?'Add at least two colours to compare their contrast.':analysis.minContrast>=4.5?'At least the weakest pair meets the WCAG AA contrast ratio for normal text.':analysis.minContrast>=3?'The weakest pair may work for large text or graphic elements, but not normal-size text.':'The weakest pair has low text contrast. Keep these colours apart or add a contrasting neutral between them.'}</p>{analysis.weakPair&&<div className="weak-pair"><span style={{background:analysis.weakPair[0]}}/><span style={{background:analysis.weakPair[1]}}/></div>}<small>WCAG ratios are a readability reference, not an artistic quality score.</small></article>
+  </div>
+  <div className="analysis-footnote">Colour metrics use sRGB values, CIE L*a*b* lightness and WCAG relative luminance. Screen calibration and print processes can change perceived colour.</div>
+ </section>
+}

@@ -1,59 +1,49 @@
-# CHROMA by Signal9
+# CHROMA by Signal9 — v0.2
 
-A local-first colour discovery and palette development PWA for Signal9 Studio.
+A local-first colour research workspace for the Signal9 creative practice. Built with React, TypeScript and Vite.
 
-## Current prototype (0.1)
-- Responsive interface for desktop and mobile.
-- Palette generation using analogous, complementary, split-complementary, triadic and monochromatic relationships.
-- Local image colour extraction in the browser.
-- Camera capture and local colour extraction (requires HTTPS and camera permission).
-- Palette saving in IndexedDB, plus JSON backup export.
-- Wada Library placeholder that intentionally distinguishes verified historical source data from illustrative/generated palettes.
-- PWA manifest and service worker foundation.
+## What's new in v0.2 — Colour Intelligence
+
+- Live palette character reading: restrained / balanced / energetic.
+- Warm, cool and neutral temperature balance.
+- Average saturation and palette tonal range.
+- Suggested colour roles based on saturation and relative lightness.
+- Pairwise WCAG contrast check, with a clear note that accessibility contrast is a readability reference, not an artistic score.
+- Colour-science calculations using sRGB relative luminance and CIE L*a*b* lightness.
+- Corrected complementary, split-complementary, triadic, analogous and balanced palette generation.
+- Responsive analysis cards designed to fit the existing desktop and mobile interface.
+
+## Existing features
+
+Palette generator, image colour extraction, camera sampling, local IndexedDB palette storage, JSON backup export, and a Wada reference-library placeholder that intentionally contains no unverified historical entries.
 
 ## Run locally
 
-Requires Node.js 20+.
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+Create a production build:
 
 ```bash
 npm run build
 ```
 
-## GitHub Pages deployment
+## Deploy to GitHub Pages
 
-1. Create a GitHub repository named `chroma-by-signal9`.
-2. Push this project to the repository's `main` branch.
-3. In repository Settings → Pages, choose **GitHub Actions** as the build/deployment source.
-4. The included workflow builds and deploys the Vite app to GitHub Pages.
-5. After deployment, open the Pages URL on iPhone and Mac. On iPhone use Share → Add to Home Screen; on Mac use the browser's install/add-to-dock option where available.
+The included GitHub Actions workflow builds the Vite app and deploys the `dist` directory. The Vite base path is configured for the repository name `chroma-by-signal9`. The workflow intentionally does not enable npm caching because this repository does not currently include a committed lockfile.
 
-The Vite base path is configured for a repository named `chroma-by-signal9`. If the repository name changes, update `vite.config.ts` and the deployment path accordingly.
+## Data and privacy
 
-## Architecture
+Palette collections are stored in the browser on the current device using IndexedDB. Image and camera colour sampling run locally in the browser. No image or camera data is uploaded by these features. Export JSON backups from the My Collections tab.
 
-- `src/App.tsx`: application shell and views.
-- `src/colour.ts`: colour harmony and image sampling functions.
-- `src/db.ts`: IndexedDB persistence.
-- `src/styles.css`: responsive visual system.
-- `public/manifest.webmanifest`: PWA metadata.
-- `public/sw.js`: offline cache foundation.
+## Colour accuracy note
 
-## Data integrity
+On-screen colour depends on display calibration, colour profile, brightness and ambient light. HEX values describe sRGB colours; they are not a guarantee of a particular printed result. For print production, use a calibrated workflow and a printer/paper-specific ICC profile.
 
-The Wada reference library is deliberately empty until we import source-verified records. Generated palettes are never labelled as original Wada combinations. Future records should include volume, plate/page reference, source URL or bibliographic reference, transcription confidence, sampled colour values, and notes about screen/print approximation.
+## Wada reference data
 
-## Roadmap
-
-1. Import verified Wada Volume 1 data and provenance.
-2. Add Volume 2 seasonal and historical design records as verified.
-3. Add CIELAB conversion and Delta E matching.
-4. Improve extraction with clustering, colour prominence and optional region sampling.
-5. Add palette editing, moodboards and print-oriented export.
-6. Add optional cloud synchronisation only when needed.
+The Wada Library remains an empty, clearly labelled placeholder until historical palette entries can be verified against reliable source reproductions and recorded with provenance. Generated Signal9 palettes must not be presented as original Wada combinations.
